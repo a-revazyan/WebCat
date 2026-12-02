@@ -1,0 +1,333 @@
+/* ==========================================================================
+   WebCat Base Styles, Typography, 12-Column Grid & Simple CSS Motion
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--wc-bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--wc-font);
+  font-size: var(--wc-text-base);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--wc-ink);
+  background: var(--wc-bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid var(--wc-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 500;
+  padding: 12px 20px;
+  background: var(--wc-blue);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: var(--wc-text-sm);
+  border-radius: var(--wc-radius-sm);
+  transition: top var(--wc-dur-fast) var(--wc-ease);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Typography (Single family Onest: Bold for H1-H3, Regular for body) */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--wc-font);
+  font-weight: 700;
+  color: var(--wc-ink);
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--wc-h1);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: var(--wc-h2);
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: var(--wc-h3);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lead {
+  font-size: var(--wc-text-lg);
+  line-height: 1.5;
+  color: var(--wc-gray);
+  max-width: 62ch;
+}
+
+.section-lead {
+  margin-top: 12px;
+  font-size: var(--wc-text-base);
+  line-height: 1.55;
+  color: var(--wc-gray);
+  max-width: 60ch;
+}
+
+.text-muted {
+  color: var(--wc-gray);
+}
+
+/* Container & 12-Column Grid (redkon.ru principles, container-query driven) */
+.container {
+  width: 100%;
+  max-width: var(--wc-container-max);
+  margin-inline: auto;
+  padding-inline: var(--wc-pad-x);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--wc-gutter);
+}
+
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-7  { grid-column: span 7; }
+.col-6  { grid-column: span 6; }
+.col-5  { grid-column: span 5; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+
+@container main (max-width: 960px) {
+  .col-4 { grid-column: span 6; }
+  .col-3 { grid-column: span 6; }
+  .col-8,
+  .col-7,
+  .col-5 { grid-column: span 12; }
+}
+
+@container main (max-width: 680px) {
+  .col-6,
+  .col-4,
+  .col-3 { grid-column: span 12; }
+}
+
+/* Fallback for browsers without container query support */
+@media (max-width: 1023px) {
+  .col-4 { grid-column: span 6; }
+  .col-8,
+  .col-7,
+  .col-5 { grid-column: span 12; }
+}
+
+@media (max-width: 679px) {
+  .col-6,
+  .col-4,
+  .col-3 { grid-column: span 12; }
+}
+
+/* Section rhythm */
+.section {
+  padding-block: var(--wc-space-7);
+  scroll-margin-top: calc(var(--wc-header-h) + 16px);
+}
+
+.section--bordered {
+  border-top: 1px solid var(--wc-line);
+}
+
+.section--soft {
+  background: var(--wc-surface-soft);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: clamp(24px, 3cqi, 40px);
+}
+
+.section-head__copy {
+  max-width: 680px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--wc-radius-sm);
+  border: 1px solid transparent;
+  font-weight: 500;
+  font-size: var(--wc-text-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--wc-dur-fast) var(--wc-ease),
+    border-color var(--wc-dur-fast) var(--wc-ease),
+    color var(--wc-dur-fast) var(--wc-ease),
+    transform var(--wc-dur-fast) var(--wc-ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--wc-blue);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--wc-blue-hover);
+}
+
+.btn--dark {
+  background: var(--wc-black);
+  color: #ffffff;
+}
+
+.btn--dark:hover {
+  background: var(--wc-blue);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--wc-line-strong);
+  color: var(--wc-ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--wc-blue);
+  color: var(--wc-blue);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: var(--wc-text-xs);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: var(--wc-text-base);
+  color: var(--wc-blue);
+  transition: color var(--wc-dur-fast) var(--wc-ease);
+}
+
+.text-link:hover {
+  color: var(--wc-blue-hover);
+}
+
+.text-link__arrow {
+  display: inline-block;
+  transition: transform var(--wc-dur-fast) var(--wc-ease);
+}
+
+.text-link:hover .text-link__arrow {
+  transform: translateX(4px);
+}
+
+/* Simple CSS entrance animation (content always visible if JS disabled or reduced-motion) */
+@keyframes wcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-in {
+  animation: wcFadeUp var(--wc-dur-slow) var(--wc-ease) both;
+}
+
+.anim-in--delay-1 {
+  animation-delay: 80ms;
+}
+
+.anim-in--delay-2 {
+  animation-delay: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-направление — WebCat</title>
+  <meta name="description" content="Разработка с помощью ИИ под проверкой инженеров и внедрение ИИ в продукты и процессы бизнеса: ассистенты, документы, обращения.">
+  <meta name="theme-color" content="#1758FF">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  
+</head>
+<body data-ai-open="false">
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../" aria-label="WebCat — на главную">
+        <svg class="brand__mark" viewBox="0 0 58 73" fill="none" aria-hidden="true">
+  <path d="M28.9998 51.7072L28.9998 72.7731L0 48.9714L28.9998 51.7072Z" fill="#1758FF"/>
+  <path d="M0 37.2073V0L18.6036 25.5552L0 37.2073Z" fill="#1758FF"/>
+  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#3B73FF"/>
+  <path d="M28.9998 51.7072L28.9998 72.7731L57.9996 48.9714L28.9998 51.7072Z" fill="#1758FF"/>
+  <path d="M58 37.2073V0L39.3963 25.5552L58 37.2073Z" fill="#1758FF"/>
+  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#3B73FF"/>
+  <path d="M18.3306 25.4431L28.9998 51.7072L39.3965 25.4431H18.3306Z" fill="#5D8CFF"/>
+  <path d="M20.9291 47.6033C20.9291 47.6033 18.8898 48.6181 17.1604 48.3495C15.2981 48.2152 13.8348 47.9466 12.9036 46.6035C11.9724 45.3948 12.2384 43.2459 12.3715 43.2459L0 36.9336V48.9714L28.9998 51.7072L20.9291 47.6033Z" fill="#0E46D8"/>
+  <path d="M28.9998 51.7072L57.9996 48.9714V36.7969L28.9998 51.7072ZM45.096 46.7827C44.1648 48.1506 42.5685 48.4242 40.8392 48.561C38.9768 48.6978 37.1144 47.877 37.1144 47.877L45.7612 43.3629C45.6281 43.2261 45.8942 45.4148 45.096 46.7827Z" fill="#0E46D8"/>
+</svg>
+        <span>WebCat</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../development/">Крафтовая разработка</a>
+        <a class="site-nav__link" href="../ai/" aria-current="page">ИИ-направление</a>
+        <a class="site-nav__link" href="../cases/">Кейсы</a>
+        <a class="site-nav__link" href="../about/">О компании</a>
+        <a class="site-nav__link" href="../contacts/">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="ai-toggle-btn" type="button" data-ai-toggle aria-expanded="false" aria-controls="wc-assistant">
+          <span class="ai-toggle-btn__dot" aria-hidden="true"></span>
+          <span class="ai-toggle-btn__label">ИИ-ассистент</span>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta" href="#contact-form">Обсудить проект</a>
+        <button class="burger" id="wc-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="wc-mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="wc-mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      <a class="mobile-menu__link" href="../development/"><span>Крафтовая разработка</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-menu__link" href="../ai/" aria-current="page"><span>ИИ-направление</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-menu__link" href="../cases/"><span>Кейсы</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-menu__link" href="../about/"><span>О компании</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-menu__link" href="../contacts/"><span>Контакты</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-menu__link" href="../site-audit/"><span>ИИ-аудит сайта</span><span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--primary" href="#contact-form">Обсудить проект</a>
+      <div class="mobile-menu__contacts">
+        <a href="tel:+73537420020">+7 (3537) 42-00-20</a>
+        <a href="mailto:info@web2cat.ru">info@web2cat.ru</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <div class="page-main">
+      <main id="main-content">
+        <section class="hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Навигация по разделу">
+      <a href="../">Главная</a>
+      <span aria-hidden="true">/</span>
+      <span>ИИ-направление</span>
+    </nav>
+    <h1 class="hero__title">ИИ-направление</h1>
+    <p class="hero__lead">Работаем с искусственным интеллектом в двух понятных форматах: ускоряем разработку под контролем инженеров и внедряем прикладные ИИ-сценарии в продукты и процессы бизнеса.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact-form">Обсудить ИИ-задачу</a>
+      <a class="btn btn--ghost" href="../site-audit/">Попробовать ИИ-аудит сайта</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bordered" id="ai-assisted-dev">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2>Разработка с помощью ИИ</h2>
+        <p class="section-lead">ИИ ускоряет рутинные шаги внутри команды, но архитектуру, безопасность, интеграции и финальный код всегда проверяет и принимает разработчик.</p>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <div class="col-4">
+        <article class="card">
+          <h3>Быстрая сборка прототипов</h3>
+          <p class="card__value">Собираем интерактивный прототип экрана или сервиса в начале проекта, чтобы проверить сценарии и согласовать логику до дорогой разработки.</p>
+          <div class="card__row">
+            <span class="card__label">Что проверяет разработчик</span>
+            <p class="card__value">Реализуемость в целевой архитектуре, адаптив, граничные состояния и доступность интерфейса.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-4">
+        <article class="card">
+          <h3>Подготовка фрагментов кода и тестов</h3>
+          <p class="card__value">Используем ИИ для ускорения типовых модулей, парсеров, миграций и написания автотестов, сокращая время на однотипную работу.</p>
+          <div class="card__row">
+            <span class="card__label">Что проверяет разработчик</span>
+            <p class="card__value">Код-ревью, производительность, отсутствие лишних зависимостей, обработку ошибок и безопасность данных.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-4">
+        <article class="card">
+          <h3>Аудит и разбор легаси-кода</h3>
+          <p class="card__value">Быстрее разбираем существующие проекты, составляем карту зависимостей и находим дублирующиеся стили и узкие места.</p>
+          <div class="card__row">
+            <span class="card__label">Что проверяет разработчик</span>
+            <p class="card__value">Подтверждает каждую гипотезу по исходникам и согласует план изменений без риска сломать боевой сайт.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bordered section--soft" id="ai-implementation">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2>Внедрение ИИ в продукт или процессы</h2>
+        <p class="section-lead">ИИ выполняет конкретную прикладную функцию для клиента. Начинаем с вопроса бизнеса, проверяем сценарий на реальных данных и фиксируем способ оценки эффекта.</p>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <div class="col-6">
+        <article class="card">
+          <h3>Ассистент по базе знаний</h3>
+          <div class="card__pair">
+            <div class="card__row">
+              <span class="card__label">Вопрос клиента</span>
+              <p class="card__value">Сотрудники или клиенты тратят много времени на поиск регламентов, инструкций и ответов в разрозненных документах.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Результат</span>
+              <p class="card__value">Ассистент в вебе или Telegram отвечает по утверждённой базе знаний со ссылками на источники и передаёт сложные вопросы специалисту.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Как проверяем эффект</span>
+              <p class="card__value">Контрольный набор реальных вопросов, доля точных ответов и сокращение времени первого ответа.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-6">
+        <article class="card">
+          <h3>Обработка документов</h3>
+          <div class="card__pair">
+            <div class="card__row">
+              <span class="card__label">Вопрос клиента</span>
+              <p class="card__value">Менеджеры вручную переносят данные из заявок, спецификаций, счетов и анкет в CRM или учётную систему.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Результат</span>
+              <p class="card__value">Извлечение нужных полей в структурированный вид с проверкой обязательных реквизитов и передачей на подтверждение человеку.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Как проверяем эффект</span>
+              <p class="card__value">Точность распознавания на выборке типовых документов и время обработки одной заявки до и после внедрения.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-6">
+        <article class="card">
+          <h3>Работа с обращениями клиентов</h3>
+          <div class="card__pair">
+            <div class="card__row">
+              <span class="card__label">Вопрос клиента</span>
+              <p class="card__value">Большой поток однотипных вопросов перегружает поддержку и отдел продаж, а нетиповые обращения ждут ответа слишком долго.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Результат</span>
+              <p class="card__value">Первичная квалификация, быстрые ответы на частые вопросы, сбор вводных и маршрутизация сложных диалогов профильному менеджеру.</p>
+            </div>
+            <div class="card__row">
+              <span class="card__label">Как проверяем эффект</span>
+              <p class="card__value">Доля обращений, закрытых без участия оператора, и скорость передачи квалифицированной заявки в CRM.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-6">
+        <article class="card card--dark">
+          <h3>Пример прикладного инструмента: ИИ-аудит сайта</h3>
+          <p>Мы собрали открытый инструмент, который разбирает публичную страницу сайта глазами клиента: показывает, где теряются заявки и что исправить в первую очередь.</p>
+          <div style="margin-top: auto; padding-top: 12px;">
+            <a class="btn btn--primary" href="../site-audit/">Открыть ИИ-аудит сайта →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bordered" id="ai-cases">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2>Кейсы ИИ-направления</h2>
+        <p class="section-lead">У каждого проекта указано, какую именно роль выполняет ИИ. Если проект включает и разработку, и ИИ, он представлен одной карточкой без дублирования.</p>
+      </div>
+      <a class="text-link" href="../cases/">Все кейсы <span class="text-link__arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid-12">
+      <div class="col-6">
+  <a class="case-card" href="../cases/alinas-group/">
+    <div class="case-card__media">
+      <img src="../assets/img/case-alinas-group.png" alt="Alina’s Group — AI-ассистент" loading="lazy">
+    </div>
+    <div class="case-card__body">
+      <h3 class="case-card__title">Alina’s Group — AI-ассистент</h3>
+      <p class="case-card__desc">Внедрили консультационного Telegram-ассистента по базе знаний о сертификации и документах с передачей сложных вопросов эксперту.</p>
+      <div class="case-card__meta">
+        <span>ИИ-направление · Внедрение ИИ</span>
+        <span class="case-card__more">Смотреть кейс →</span>
+      </div>
+    </div>
+  </a>
+</div>
+<div class="col-6">
+  <a class="case-card" href="../cases/traffic-analytics/">
+    <div class="case-card__media">
+      <img src="../assets/img/case-traffic-analytics.png" alt="Анализ трафика и обращений" loading="lazy">
+    </div>
+    <div class="case-card__body">
+      <h3 class="case-card__title">Анализ трафика и обращений</h3>
+      <p class="case-card__desc">Собрали аналитическую панель для контроля звонков, качества обработки обращений и нагрузки операторов.</p>
+      <div class="case-card__meta">
+        <span>Крафтовая разработка и ИИ-направление</span>
+        <span class="case-card__more">Смотреть кейс →</span>
+      </div>
+    </div>
+  </a>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bordered" id="contact-form">
+  <div class="container">
+    <div class="lead-panel">
+      <div class="grid-12">
+        <div class="col-5">
+          <h2>Обсудить ИИ-задачу</h2>
+          <p class="section-lead">Расскажите о процессе или продукте — честно скажем, где ИИ даст измеримый результат, а где достаточно обычной автоматизации.</p>
+          <div class="contact-list">
+            <div>
+              <div class="contact-item__label">Телефон</div>
+              <div class="contact-item__value"><a href="tel:+73537420020">+7 (3537) 42-00-20</a></div>
+            </div>
+            <div>
+              <div class="contact-item__label">Почта</div>
+              <div class="contact-item__value"><a href="mailto:info@web2cat.ru">info@web2cat.ru</a></div>
+            </div>
+            <div>
+              <div class="contact-item__label">Telegram</div>
+              <div class="contact-item__value"><a href="https://t.me/web2cats" target="_blank" rel="noopener">@web2cats</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-7">
+          <form class="lead-form" data-lead-form novalidate>
+            <input type="hidden" name="direction" value="ai">
+            <input type="hidden" name="direction_label" value="ИИ-направление">
+            <input type="hidden" name="source_page" value="">
+            <div class="form-context-note">Заявка будет передана в направление «ИИ-направление» вместе с адресом этой страницы.</div>
+            <div class="form-row">
+              <div class="field" data-field="name">
+                <label class="field__label" for="lead-name">Имя</label>
+                <input class="field__input" id="lead-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+                <span class="field__error" role="alert"></span>
+              </div>
+              <div class="field" data-field="contact">
+                <label class="field__label" for="lead-contact">Способ связи</label>
+                <input class="field__input" id="lead-contact" name="contact" type="text" placeholder="Телефон, Telegram или e-mail" required>
+                <span class="field__error" role="alert"></span>
+              </div>
+            </div>
+            <div class="field" data-field="task">
+              <label class="field__label" for="lead-task">Расскажите о задаче</label>
+              <textarea class="field__textarea" id="lead-task" name="task" placeholder="Какой продукт нужно создать, обновить или автоматизировать" required></textarea>
+              <span class="field__error" role="alert"></span>
+            </div>
+            <div class="altcha-slot" data-altcha-slot>
+              <span>Защита от спама (Altcha) подключается на боевом сервере</span>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Отправить заявку</button>
+              <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="../privacy/">политикой обработки персональных данных</a>.</p>
+            </div>
+            <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="grid-12">
+              <div class="col-4">
+                <a class="footer-brand" href="../">
+                  <svg class="brand__mark" viewBox="0 0 58 73" fill="none" aria-hidden="true">
+  <path d="M28.9998 51.7072L28.9998 72.7731L0 48.9714L28.9998 51.7072Z" fill="#FDFCF9"/>
+  <path d="M0 37.2073V0L18.6036 25.5552L0 37.2073Z" fill="#FDFCF9"/>
+  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#E6E4DD"/>
+  <path d="M28.9998 51.7072L28.9998 72.7731L57.9996 48.9714L28.9998 51.7072Z" fill="#FDFCF9"/>
+  <path d="M58 37.2073V0L39.3963 25.5552L58 37.2073Z" fill="#FDFCF9"/>
+  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#E6E4DD"/>
+  <path d="M18.3306 25.4431L28.9998 51.7072L39.3965 25.4431H18.3306Z" fill="#FFFFFF"/>
+</svg>
+                  <span>WebCat</span>
+                </a>
+                <p class="footer-summary">Проектируем и разрабатываем сайты, сервисы, интеграции и прикладные ИИ-решения для бизнеса.</p>
+              </div>
+              <div class="col-4">
+                <div class="footer-col-title">Направления и разделы</div>
+                <ul class="footer-list">
+                  <li><a href="../development/">Крафтовая разработка</a></li>
+                  <li><a href="../ai/">ИИ-направление</a></li>
+                  <li><a href="../cases/">Кейсы</a></li>
+                  <li><a href="../site-audit/">ИИ-аудит сайта</a></li>
+                  <li><a href="../about/">О компании</a></li>
+                  <li><a href="../contacts/">Контакты</a></li>
+                </ul>
+              </div>
+              <div class="col-4">
+                <div class="footer-col-title">Связь</div>
+                <ul class="footer-list">
+                  <li><a href="tel:+73537420020">+7 (3537) 42-00-20</a></li>
+                  <li><a href="mailto:info@web2cat.ru">info@web2cat.ru</a></li>
+                  <li><a href="https://t.me/web2cats" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.com/webcat_56" target="_blank" rel="noopener">ВКонтакте</a></li>
+                  <li><a href="https://yandex.ru/maps/-/CHvuVHnY" target="_blank" rel="noopener">г. Орск, пр. Мира, 15 Г, 462403</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <div>
+              © 2011–2026 ООО «ВЕБКАТ» · ИНН 5614087228 · ОКВЭД 62.01, 63.11
+            </div>
+            <div class="footer-legal-links">
+              <a href="../privacy/">Политика обработки персональных данных</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="assistant-backdrop" id="wc-assistant-backdrop" aria-hidden="true"></div>
+    <aside class="page-assistant" id="wc-assistant" aria-label="ИИ-ассистент WebCat" aria-hidden="true">
+      <div class="assistant__header">
+        <div class="assistant__title-wrap">
+          <div class="assistant__title">ИИ-ассистент WebCat</div>
+          <div class="assistant__subtitle">Отвечу по услугам, кейсам и помогу с задачей</div>
+        </div>
+        <button class="assistant__close" id="wc-assistant-close" type="button" aria-label="Свернуть ассистент">×</button>
+      </div>
+
+      <div class="assistant__messages" id="wc-assistant-messages" role="log" aria-live="polite">
+        <div class="chat-msg chat-msg--bot">
+          Здравствуйте! Помогу выбрать между крафтовой разработкой и ИИ-направлением, покажу релевантные кейсы или открою ИИ-аудит вашего сайта.
+          <div class="chat-msg__links">
+            <a class="chat-msg__link" href="../site-audit/">ИИ-аудит сайта →</a>
+            <a class="chat-msg__link" href="../cases/">Кейсы</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="assistant__prompts" aria-label="Быстрые вопросы">
+        <button class="assistant__prompt" type="button" data-ai-prompt="Какое направление выбрать для нашей задачи?">Выбрать направление</button>
+        <button class="assistant__prompt" type="button" data-ai-prompt="Какие ИИ-решения вы внедряете?">ИИ для бизнеса</button>
+        <button class="assistant__prompt" type="button" data-ai-prompt="Хочу проверить свой сайт через ИИ-аудит">ИИ-аудит сайта</button>
+        <button class="assistant__prompt" type="button" data-ai-prompt="Как оценить сроки и стоимость проекта?">Оценка и сроки</button>
+      </div>
+
+      <form class="assistant__form" id="wc-assistant-form">
+        <label class="skip-link" for="wc-assistant-input">Вопрос ассистенту</label>
+        <input class="assistant__input" id="wc-assistant-input" type="text" placeholder="Напишите вопрос…" autocomplete="off">
+        <button class="assistant__send" type="submit">Отправить</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="cookie-notice" id="wc-cookie-notice" hidden>
+    <span>Сайт использует cookie-файлы для стабильной работы и аналитики.</span>
+    <button class="cookie-notice__btn" id="wc-cookie-accept" type="button">Понятно</button>
+  </div>
+
+  <script defer src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/form.js"></script>
+  <script defer src="../assets/js/ai-assistant.js"></script>
+</body>
+</html>
