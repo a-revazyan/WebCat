@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru" data-base="../../">
+<html lang="ru" data-base="../../" data-direction="ai" data-direction-label="ИИ-направление · Внедрение ИИ">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alina’s Group — AI-ассистент — Кейс WebCat</title>
-  <meta name="description" content="Внедрили консультационного Telegram-ассистента по базе знаний о сертификации и документах с передачей сложных вопросов эксперту.">
-  <meta name="theme-color" content="#1758FF">
+  <meta name="description" content="Telegram-ассистент по сертификации и документам с передачей сложных вопросов эксперту.">
+  <meta name="theme-color" content="#F3F5F8">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="../../assets/css/base.css">
-  <link rel="stylesheet" href="../../assets/css/layout.css">
-  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/layout.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=6">
   
 </head>
 <body data-ai-open="false">
@@ -20,16 +20,16 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="../../" aria-label="WebCat — на главную">
-        <svg class="brand__mark" viewBox="0 0 58 73" fill="none" aria-hidden="true">
+        <svg class="brand__mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 73" fill="none" aria-hidden="true">
   <path d="M28.9998 51.7072L28.9998 72.7731L0 48.9714L28.9998 51.7072Z" fill="#1758FF"/>
   <path d="M0 37.2073V0L18.6036 25.5552L0 37.2073Z" fill="#1758FF"/>
-  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#3B73FF"/>
+  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#1758FF"/>
   <path d="M28.9998 51.7072L28.9998 72.7731L57.9996 48.9714L28.9998 51.7072Z" fill="#1758FF"/>
   <path d="M58 37.2073V0L39.3963 25.5552L58 37.2073Z" fill="#1758FF"/>
-  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#3B73FF"/>
-  <path d="M18.3306 25.4431L28.9998 51.7072L39.3965 25.4431H18.3306Z" fill="#5D8CFF"/>
-  <path d="M20.9291 47.6033C20.9291 47.6033 18.8898 48.6181 17.1604 48.3495C15.2981 48.2152 13.8348 47.9466 12.9036 46.6035C11.9724 45.3948 12.2384 43.2459 12.3715 43.2459L0 36.9336V48.9714L28.9998 51.7072L20.9291 47.6033Z" fill="#0E46D8"/>
-  <path d="M28.9998 51.7072L57.9996 48.9714V36.7969L28.9998 51.7072ZM45.096 46.7827C44.1648 48.1506 42.5685 48.4242 40.8392 48.561C38.9768 48.6978 37.1144 47.877 37.1144 47.877L45.7612 43.3629C45.6281 43.2261 45.8942 45.4148 45.096 46.7827Z" fill="#0E46D8"/>
+  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#1758FF"/>
+  <path d="M18.3306 25.4431L28.9998 51.7072L39.3965 25.4431H18.3306Z" fill="#1758FF"/>
+  <path d="M20.9291 47.6033C20.9291 47.6033 18.8898 48.6181 17.1604 48.3495C15.2981 48.2152 13.8348 47.9466 12.9036 46.6035C11.9724 45.3948 12.2384 43.2459 12.3715 43.2459L0 36.9336V48.9714L28.9998 51.7072L20.9291 47.6033Z" fill="#1758FF"/>
+  <path d="M28.9998 51.7072L57.9996 48.9714V36.7969L28.9998 51.7072ZM45.096 46.7827C44.1648 48.1506 42.5685 48.4242 40.8392 48.561C38.9768 48.6978 37.1144 47.877 37.1144 47.877L45.7612 43.3629C45.6281 43.2261 45.8942 45.4148 45.096 46.7827Z" fill="#1758FF"/>
 </svg>
         <span>WebCat</span>
       </a>
@@ -43,11 +43,15 @@
       </nav>
 
       <div class="header-actions">
-        <button class="ai-toggle-btn" type="button" data-ai-toggle aria-expanded="false" aria-controls="wc-assistant">
-          <span class="ai-toggle-btn__dot" aria-hidden="true"></span>
-          <span class="ai-toggle-btn__label">ИИ-ассистент</span>
-        </button>
-        <a class="btn btn--primary btn--sm header-cta" href="#contact-form">Обсудить проект</a>
+        <div class="header-socials" aria-label="Социальные сети">
+          <a class="social-icon-link" href="https://t.me/web2cats" target="_blank" rel="noopener" aria-label="Telegram WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684L9.529 19.376C9.989 19.376 10.192 19.165 10.45 18.916L12.661 16.766L17.26 20.163C18.108 20.63 18.717 20.39 18.928 19.378L21.947 5.15C22.256 3.911 21.474 3.35 20.665 3.717Z" fill="currentColor"/>
+</svg></a>
+<a class="social-icon-link" href="https://vk.com/webcat_56" target="_blank" rel="noopener" aria-label="ВКонтакте WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12.785 16.741C12.785 16.741 13.073 16.709 13.221 16.547C13.357 16.399 13.353 16.12 13.353 16.12C13.353 16.12 13.333 14.816 13.929 14.624C14.517 14.434 15.27 15.884 16.069 16.442C16.674 16.864 17.133 16.772 17.133 16.772L19.27 16.742C19.27 16.742 20.387 16.671 19.857 15.778C19.814 15.705 19.549 15.117 18.269 13.908C16.929 12.644 17.109 12.849 18.722 10.662C19.705 9.33 20.098 8.517 19.975 8.169C19.858 7.837 19.135 7.925 19.135 7.925L16.729 7.94C16.729 7.94 16.551 7.915 16.419 7.996C16.289 8.075 16.207 8.258 16.207 8.258C16.207 8.258 15.825 9.288 15.317 10.165C14.247 12.015 13.818 12.113 13.643 11.997C13.236 11.73 13.338 10.922 13.338 10.349C13.338 8.556 13.605 7.809 12.817 7.616C12.555 7.551 12.363 7.509 11.694 7.502C10.836 7.493 10.109 7.505 9.698 7.71C9.424 7.846 9.213 8.15 9.342 8.167C9.501 8.189 9.861 8.266 10.052 8.53C10.298 8.871 10.289 9.637 10.289 9.637C10.289 9.637 10.431 11.747 9.959 12.008C9.634 12.188 9.189 11.821 8.234 10.143C7.745 9.284 7.375 8.333 7.375 8.333C7.375 8.333 7.305 8.157 7.177 8.061C7.023 7.946 6.807 7.91 6.807 7.91L4.521 7.925C4.521 7.925 4.178 7.935 4.052 8.086C3.94 8.221 4.043 8.499 4.043 8.499C4.043 8.499 5.833 12.757 7.86 14.902C9.718 16.869 11.828 16.74 11.828 16.74L12.785 16.741Z" fill="currentColor"/>
+</svg></a>
+        </div>
+        <a class="kinetic-link kinetic-link--diag kinetic-link--blue header-cta" href="#contact-form" data-open-lead-modal>Обсудить проект <span class="kinetic-link__arrow" aria-hidden="true">↗</span></a>
         <button class="burger" id="wc-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="wc-mobile-menu">
           <span></span><span></span><span></span>
         </button>
@@ -65,7 +69,15 @@
       <a class="mobile-menu__link" href="../../site-audit/"><span>ИИ-аудит сайта</span><span aria-hidden="true">→</span></a>
     </nav>
     <div class="mobile-menu__footer">
-      <a class="btn btn--primary" href="#contact-form">Обсудить проект</a>
+      <a class="kinetic-link kinetic-link--lg kinetic-link--blue" href="#contact-form" data-open-lead-modal>Обсудить проект <span class="kinetic-link__arrow" aria-hidden="true">→</span></a>
+      <div class="social-icons" aria-label="Социальные сети">
+        <a class="social-icon-link" href="https://t.me/web2cats" target="_blank" rel="noopener" aria-label="Telegram WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684L9.529 19.376C9.989 19.376 10.192 19.165 10.45 18.916L12.661 16.766L17.26 20.163C18.108 20.63 18.717 20.39 18.928 19.378L21.947 5.15C22.256 3.911 21.474 3.35 20.665 3.717Z" fill="currentColor"/>
+</svg></a>
+<a class="social-icon-link" href="https://vk.com/webcat_56" target="_blank" rel="noopener" aria-label="ВКонтакте WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12.785 16.741C12.785 16.741 13.073 16.709 13.221 16.547C13.357 16.399 13.353 16.12 13.353 16.12C13.353 16.12 13.333 14.816 13.929 14.624C14.517 14.434 15.27 15.884 16.069 16.442C16.674 16.864 17.133 16.772 17.133 16.772L19.27 16.742C19.27 16.742 20.387 16.671 19.857 15.778C19.814 15.705 19.549 15.117 18.269 13.908C16.929 12.644 17.109 12.849 18.722 10.662C19.705 9.33 20.098 8.517 19.975 8.169C19.858 7.837 19.135 7.925 19.135 7.925L16.729 7.94C16.729 7.94 16.551 7.915 16.419 7.996C16.289 8.075 16.207 8.258 16.207 8.258C16.207 8.258 15.825 9.288 15.317 10.165C14.247 12.015 13.818 12.113 13.643 11.997C13.236 11.73 13.338 10.922 13.338 10.349C13.338 8.556 13.605 7.809 12.817 7.616C12.555 7.551 12.363 7.509 11.694 7.502C10.836 7.493 10.109 7.505 9.698 7.71C9.424 7.846 9.213 8.15 9.342 8.167C9.501 8.189 9.861 8.266 10.052 8.53C10.298 8.871 10.289 9.637 10.289 9.637C10.289 9.637 10.431 11.747 9.959 12.008C9.634 12.188 9.189 11.821 8.234 10.143C7.745 9.284 7.375 8.333 7.375 8.333C7.375 8.333 7.305 8.157 7.177 8.061C7.023 7.946 6.807 7.91 6.807 7.91L4.521 7.925C4.521 7.925 4.178 7.935 4.052 8.086C3.94 8.221 4.043 8.499 4.043 8.499C4.043 8.499 5.833 12.757 7.86 14.902C9.718 16.869 11.828 16.74 11.828 16.74L12.785 16.741Z" fill="currentColor"/>
+</svg></a>
+      </div>
       <div class="mobile-menu__contacts">
         <a href="tel:+73537420020">+7 (3537) 42-00-20</a>
         <a href="mailto:info@web2cat.ru">info@web2cat.ru</a>
@@ -85,74 +97,61 @@
       <span aria-hidden="true">/</span>
       <span>Alina’s Group — AI-ассистент</span>
     </nav>
-    <h1 class="hero__title">Alina’s Group — AI-ассистент</h1>
-    <p class="hero__lead">Внедрили консультационного Telegram-ассистента по базе знаний о сертификации и документах с передачей сложных вопросов эксперту.</p>
+    <h1 class="h1-sub">Alina’s Group — AI-ассистент</h1>
+    <p class="hero__lead" style="margin-top: 14px;">Telegram-ассистент по сертификации и документам с передачей сложных вопросов эксперту.</p>
 
     <div class="fact-grid">
       <div class="fact-box">
         <div class="fact-box__label">Клиент</div>
-        <div class="fact-box__value" style="font-size: 1.25rem; margin-top: 6px;">Alina’s Group</div>
+        <div class="fact-box__value" style="margin-top: 6px;">Alina’s Group</div>
       </div>
       <div class="fact-box">
         <div class="fact-box__label">Направление</div>
-        <div class="fact-box__value" style="font-size: 1.25rem; margin-top: 6px;">ИИ-направление · Внедрение ИИ</div>
+        <div class="fact-box__value" style="margin-top: 6px;">ИИ-направление · Внедрение ИИ</div>
       </div>
       <div class="fact-box">
-        <div class="fact-box__label">Год</div>
-        <div class="fact-box__value" style="font-size: 1.25rem; margin-top: 6px;">2025</div>
+        <div class="fact-box__label">Сфера · Год</div>
+        <div class="fact-box__value" style="margin-top: 6px;">Сертификация · ИИ · 2025</div>
       </div>
     </div>
 
-    <div class="case-hero-media">
+    <div class="case-hero-media case-hero-media--phone">
       <img src="../../assets/img/case-alinas-group.png" alt="Alina’s Group — AI-ассистент">
     </div>
   </div>
 </section>
 
-<section class="section section--bordered">
+<section class="section section--compact">
   <div class="container">
     <div class="grid-12">
-      <div class="col-4">
-        <article class="card">
-          <h2>Задача</h2>
-          <p class="card__value">Отвечать клиентам на повторяющиеся вопросы по сертификации сразу в Telegram, не теряя точности и сохраняя плавный переход к живому специалисту.</p>
-        </article>
-      </div>
-      <div class="col-4">
-        <article class="card">
-          <h2>Вклад WebCat</h2>
-          <p class="card__value">Структурировали базу знаний, спроектировали диалоговые сценарии с уточняющими вопросами, реализовали интеграцию с Telegram и эскалацию сложных обращений.</p>
-        </article>
-      </div>
-      <div class="col-4">
-        <article class="card">
-          <h2>Результат</h2>
-          <p class="card__value">Клиент получает первый полезный ответ за секунды, а профильные эксперты тратят меньше времени на однотипные консультации.</p>
-        </article>
-      </div>
+      <div class="col-4"><article class="card"><h2>Задача</h2><p class="card__value">Отвечать на повторяющиеся вопросы по сертификации сразу в Telegram, сохраняя точность и переход к специалисту.</p></article></div>
+      <div class="col-4"><article class="card"><h2>Вклад WebCat</h2><p class="card__value">Структурировали базу знаний, спроектировали диалог с уточнениями, собрали интеграцию с Telegram и эскалацию.</p></article></div>
+      <div class="col-4"><article class="card"><h2>Результат</h2><p class="card__value">Клиент получает первый ответ за секунды, а эксперты реже отвлекаются на однотипные вопросы.</p></article></div>
       <div class="col-12">
         <article class="card">
           <h2>Как использован ИИ</h2>
-          <p class="card__value">ИИ-ассистент ищет ответ по согласованной базе знаний (RAG), задаёт уточняющие вопросы по документам и передаёт менеджеру собранный контекст, если требуется ручная проверка.</p>
+          <p class="card__value">ИИ ищет ответ по утверждённой базе знаний (RAG), уточняет детали по документам и передаёт менеджеру собранный контекст.</p>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section--bordered section--soft">
+<section class="section section--compact">
   <div class="container">
-    <div class="section-head" style="margin-bottom: 0;">
-      <div class="section-head__copy">
-        <h2>Следующий кейс: Анализ трафика и обращений</h2>
-        <p class="section-lead">Собрали аналитическую панель для контроля звонков, качества обработки обращений и нагрузки операторов.</p>
+    <div class="lead-panel">
+      <div class="section-head" style="margin-bottom: 0;">
+        <div class="section-head__copy">
+          <h2>Следующий кейс: Управление маршрутами</h2>
+          <p class="section-lead">Рабочее окно диспетчера для планирования и контроля ежедневной логистики.</p>
+        </div>
+        <a class="kinetic-link kinetic-link--lg kinetic-link--blue" href="../route-control/">Открыть кейс <span class="kinetic-link__arrow" aria-hidden="true">→</span></a>
       </div>
-      <a class="btn btn--dark" href="../traffic-analytics/">Открыть кейс →</a>
     </div>
   </div>
 </section>
 
-<section class="section section--bordered" id="contact-form">
+<section class="section" id="contact-form">
   <div class="container">
     <div class="lead-panel">
       <div class="grid-12">
@@ -160,17 +159,24 @@
           <h2>Обсудить похожий проект</h2>
           <p class="section-lead">Расскажите о вашей задаче — предложим решение и ориентир по срокам.</p>
           <div class="contact-list">
-            <div>
+            <div class="contact-tile">
               <div class="contact-item__label">Телефон</div>
               <div class="contact-item__value"><a href="tel:+73537420020">+7 (3537) 42-00-20</a></div>
             </div>
-            <div>
+            <div class="contact-tile">
               <div class="contact-item__label">Почта</div>
               <div class="contact-item__value"><a href="mailto:info@web2cat.ru">info@web2cat.ru</a></div>
             </div>
-            <div>
-              <div class="contact-item__label">Telegram</div>
-              <div class="contact-item__value"><a href="https://t.me/web2cats" target="_blank" rel="noopener">@web2cats</a></div>
+            <div class="contact-tile">
+              <div class="contact-item__label">Мессенджеры и соцсети</div>
+              <div class="contact-socials">
+                <a class="social-link-row" href="https://t.me/web2cats" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684L9.529 19.376C9.989 19.376 10.192 19.165 10.45 18.916L12.661 16.766L17.26 20.163C18.108 20.63 18.717 20.39 18.928 19.378L21.947 5.15C22.256 3.911 21.474 3.35 20.665 3.717Z" fill="currentColor"/>
+</svg><span>@web2cats</span></a>
+                <a class="social-link-row" href="https://vk.com/webcat_56" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12.785 16.741C12.785 16.741 13.073 16.709 13.221 16.547C13.357 16.399 13.353 16.12 13.353 16.12C13.353 16.12 13.333 14.816 13.929 14.624C14.517 14.434 15.27 15.884 16.069 16.442C16.674 16.864 17.133 16.772 17.133 16.772L19.27 16.742C19.27 16.742 20.387 16.671 19.857 15.778C19.814 15.705 19.549 15.117 18.269 13.908C16.929 12.644 17.109 12.849 18.722 10.662C19.705 9.33 20.098 8.517 19.975 8.169C19.858 7.837 19.135 7.925 19.135 7.925L16.729 7.94C16.729 7.94 16.551 7.915 16.419 7.996C16.289 8.075 16.207 8.258 16.207 8.258C16.207 8.258 15.825 9.288 15.317 10.165C14.247 12.015 13.818 12.113 13.643 11.997C13.236 11.73 13.338 10.922 13.338 10.349C13.338 8.556 13.605 7.809 12.817 7.616C12.555 7.551 12.363 7.509 11.694 7.502C10.836 7.493 10.109 7.505 9.698 7.71C9.424 7.846 9.213 8.15 9.342 8.167C9.501 8.189 9.861 8.266 10.052 8.53C10.298 8.871 10.289 9.637 10.289 9.637C10.289 9.637 10.431 11.747 9.959 12.008C9.634 12.188 9.189 11.821 8.234 10.143C7.745 9.284 7.375 8.333 7.375 8.333C7.375 8.333 7.305 8.157 7.177 8.061C7.023 7.946 6.807 7.91 6.807 7.91L4.521 7.925C4.521 7.925 4.178 7.935 4.052 8.086C3.94 8.221 4.043 8.499 4.043 8.499C4.043 8.499 5.833 12.757 7.86 14.902C9.718 16.869 11.828 16.74 11.828 16.74L12.785 16.741Z" fill="currentColor"/>
+</svg><span>ВКонтакте</span></a>
+              </div>
             </div>
           </div>
         </div>
@@ -198,10 +204,10 @@
               <span class="field__error" role="alert"></span>
             </div>
             <div class="altcha-slot" data-altcha-slot>
-              <span>Защита от спама (Altcha) подключается на боевом сервере</span>
+              Защита от спама (Altcha) подключается на боевом сервере
             </div>
             <div class="form-actions">
-              <button class="btn btn--primary" type="submit">Отправить заявку</button>
+              <button class="submit-btn" type="submit">Отправить заявку <span class="kinetic-link__arrow" aria-hidden="true">→</span></button>
               <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="../../privacy/">политикой обработки персональных данных</a>.</p>
             </div>
             <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
@@ -213,72 +219,85 @@
 </section>
       </main>
 
-      <footer class="site-footer">
+      <div class="site-footer-wrap">
         <div class="container">
-          <div class="footer-top">
-            <div class="grid-12">
-              <div class="col-4">
-                <a class="footer-brand" href="../../">
-                  <svg class="brand__mark" viewBox="0 0 58 73" fill="none" aria-hidden="true">
-  <path d="M28.9998 51.7072L28.9998 72.7731L0 48.9714L28.9998 51.7072Z" fill="#FDFCF9"/>
-  <path d="M0 37.2073V0L18.6036 25.5552L0 37.2073Z" fill="#FDFCF9"/>
-  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#E6E4DD"/>
-  <path d="M28.9998 51.7072L28.9998 72.7731L57.9996 48.9714L28.9998 51.7072Z" fill="#FDFCF9"/>
-  <path d="M58 37.2073V0L39.3963 25.5552L58 37.2073Z" fill="#FDFCF9"/>
-  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#E6E4DD"/>
+          <footer class="site-footer">
+            <div class="footer-top">
+              <div class="grid-12">
+                <div class="col-4">
+                  <a class="footer-brand" href="../../">
+                    <svg class="brand__mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 73" fill="none" aria-hidden="true">
+  <path d="M28.9998 51.7072L28.9998 72.7731L0 48.9714L28.9998 51.7072Z" fill="#FFFFFF"/>
+  <path d="M0 37.2073V0L18.6036 25.5552L0 37.2073Z" fill="#FFFFFF"/>
+  <path d="M28.9998 51.7072L0 37.116L18.5387 25.4431L28.9998 51.7072Z" fill="#FFFFFF"/>
+  <path d="M28.9998 51.7072L28.9998 72.7731L57.9996 48.9714L28.9998 51.7072Z" fill="#FFFFFF"/>
+  <path d="M58 37.2073V0L39.3963 25.5552L58 37.2073Z" fill="#FFFFFF"/>
+  <path d="M28.9998 51.7072L57.9996 37.116L39.3759 25.4431L28.9998 51.7072Z" fill="#FFFFFF"/>
   <path d="M18.3306 25.4431L28.9998 51.7072L39.3965 25.4431H18.3306Z" fill="#FFFFFF"/>
+  <path d="M20.9291 47.6033C20.9291 47.6033 18.8898 48.6181 17.1604 48.3495C15.2981 48.2152 13.8348 47.9466 12.9036 46.6035C11.9724 45.3948 12.2384 43.2459 12.3715 43.2459L0 36.9336V48.9714L28.9998 51.7072L20.9291 47.6033Z" fill="#FFFFFF"/>
+  <path d="M28.9998 51.7072L57.9996 48.9714V36.7969L28.9998 51.7072ZM45.096 46.7827C44.1648 48.1506 42.5685 48.4242 40.8392 48.561C38.9768 48.6978 37.1144 47.877 37.1144 47.877L45.7612 43.3629C45.6281 43.2261 45.8942 45.4148 45.096 46.7827Z" fill="#FFFFFF"/>
 </svg>
-                  <span>WebCat</span>
-                </a>
-                <p class="footer-summary">Проектируем и разрабатываем сайты, сервисы, интеграции и прикладные ИИ-решения для бизнеса.</p>
-              </div>
-              <div class="col-4">
-                <div class="footer-col-title">Направления и разделы</div>
-                <ul class="footer-list">
-                  <li><a href="../../development/">Крафтовая разработка</a></li>
-                  <li><a href="../../ai/">ИИ-направление</a></li>
-                  <li><a href="../../cases/">Кейсы</a></li>
-                  <li><a href="../../site-audit/">ИИ-аудит сайта</a></li>
-                  <li><a href="../../about/">О компании</a></li>
-                  <li><a href="../../contacts/">Контакты</a></li>
-                </ul>
-              </div>
-              <div class="col-4">
-                <div class="footer-col-title">Связь</div>
-                <ul class="footer-list">
-                  <li><a href="tel:+73537420020">+7 (3537) 42-00-20</a></li>
-                  <li><a href="mailto:info@web2cat.ru">info@web2cat.ru</a></li>
-                  <li><a href="https://t.me/web2cats" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.com/webcat_56" target="_blank" rel="noopener">ВКонтакте</a></li>
-                  <li><a href="https://yandex.ru/maps/-/CHvuVHnY" target="_blank" rel="noopener">г. Орск, пр. Мира, 15 Г, 462403</a></li>
-                </ul>
+                    <span>WebCat</span>
+                  </a>
+                  <p class="footer-summary">Проектируем и разрабатываем сайты, сервисы, интеграции и прикладные ИИ-решения для бизнеса.</p>
+                  <div class="social-icons social-icons--footer" aria-label="Социальные сети">
+                    <a class="social-icon-link" href="https://t.me/web2cats" target="_blank" rel="noopener" aria-label="Telegram WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684L9.529 19.376C9.989 19.376 10.192 19.165 10.45 18.916L12.661 16.766L17.26 20.163C18.108 20.63 18.717 20.39 18.928 19.378L21.947 5.15C22.256 3.911 21.474 3.35 20.665 3.717Z" fill="currentColor"/>
+</svg></a>
+<a class="social-icon-link" href="https://vk.com/webcat_56" target="_blank" rel="noopener" aria-label="ВКонтакте WebCat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12.785 16.741C12.785 16.741 13.073 16.709 13.221 16.547C13.357 16.399 13.353 16.12 13.353 16.12C13.353 16.12 13.333 14.816 13.929 14.624C14.517 14.434 15.27 15.884 16.069 16.442C16.674 16.864 17.133 16.772 17.133 16.772L19.27 16.742C19.27 16.742 20.387 16.671 19.857 15.778C19.814 15.705 19.549 15.117 18.269 13.908C16.929 12.644 17.109 12.849 18.722 10.662C19.705 9.33 20.098 8.517 19.975 8.169C19.858 7.837 19.135 7.925 19.135 7.925L16.729 7.94C16.729 7.94 16.551 7.915 16.419 7.996C16.289 8.075 16.207 8.258 16.207 8.258C16.207 8.258 15.825 9.288 15.317 10.165C14.247 12.015 13.818 12.113 13.643 11.997C13.236 11.73 13.338 10.922 13.338 10.349C13.338 8.556 13.605 7.809 12.817 7.616C12.555 7.551 12.363 7.509 11.694 7.502C10.836 7.493 10.109 7.505 9.698 7.71C9.424 7.846 9.213 8.15 9.342 8.167C9.501 8.189 9.861 8.266 10.052 8.53C10.298 8.871 10.289 9.637 10.289 9.637C10.289 9.637 10.431 11.747 9.959 12.008C9.634 12.188 9.189 11.821 8.234 10.143C7.745 9.284 7.375 8.333 7.375 8.333C7.375 8.333 7.305 8.157 7.177 8.061C7.023 7.946 6.807 7.91 6.807 7.91L4.521 7.925C4.521 7.925 4.178 7.935 4.052 8.086C3.94 8.221 4.043 8.499 4.043 8.499C4.043 8.499 5.833 12.757 7.86 14.902C9.718 16.869 11.828 16.74 11.828 16.74L12.785 16.741Z" fill="currentColor"/>
+</svg></a>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="footer-col-title">Направления и разделы</div>
+                  <ul class="footer-list">
+                    <li><a href="../../development/">Крафтовая разработка</a></li>
+                    <li><a href="../../ai/">ИИ-направление</a></li>
+                    <li><a href="../../cases/">Кейсы</a></li>
+                    <li><a href="../../site-audit/">ИИ-аудит сайта</a></li>
+                    <li><a href="../../about/">О компании</a></li>
+                    <li><a href="../../contacts/">Контакты</a></li>
+                  </ul>
+                </div>
+                <div class="col-4">
+                  <div class="footer-col-title">Связь</div>
+                  <ul class="footer-list">
+                    <li><a href="tel:+73537420020">+7 (3537) 42-00-20</a></li>
+                    <li><a href="mailto:info@web2cat.ru">info@web2cat.ru</a></li>
+                    <li><a href="https://t.me/web2cats" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.com/webcat_56" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://yandex.ru/maps/-/CHvuVHnY" target="_blank" rel="noopener">г. Орск, пр. Мира, 15 Г, 462403</a></li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="footer-bottom">
-            <div>
-              © 2011–2026 ООО «ВЕБКАТ» · ИНН 5614087228 · ОКВЭД 62.01, 63.11
+            <div class="footer-bottom">
+              <div>© 2011–2026 ООО «ВЕБКАТ» · ИНН 5614087228 · ОКВЭД 62.01, 63.11</div>
+              <div class="footer-legal-links">
+                <a href="../../privacy/">Политика обработки персональных данных</a>
+              </div>
             </div>
-            <div class="footer-legal-links">
-              <a href="../../privacy/">Политика обработки персональных данных</a>
-            </div>
-          </div>
+          </footer>
         </div>
-      </footer>
+      </div>
     </div>
 
     <div class="assistant-backdrop" id="wc-assistant-backdrop" aria-hidden="true"></div>
     <aside class="page-assistant" id="wc-assistant" aria-label="ИИ-ассистент WebCat" aria-hidden="true">
       <div class="assistant__header">
         <div class="assistant__title-wrap">
-          <div class="assistant__title">ИИ-ассистент WebCat</div>
-          <div class="assistant__subtitle">Отвечу по услугам, кейсам и помогу с задачей</div>
+          <span class="ai-dock__pulse" aria-hidden="true"></span>
+          <div>
+            <div class="assistant__title">ИИ-ассистент WebCat</div>
+            <div class="assistant__subtitle">Листайте сайт и спрашивайте параллельно</div>
+          </div>
         </div>
         <button class="assistant__close" id="wc-assistant-close" type="button" aria-label="Свернуть ассистент">×</button>
       </div>
 
       <div class="assistant__messages" id="wc-assistant-messages" role="log" aria-live="polite">
         <div class="chat-msg chat-msg--bot">
-          Здравствуйте! Помогу выбрать между крафтовой разработкой и ИИ-направлением, покажу релевантные кейсы или открою ИИ-аудит вашего сайта.
+          Здравствуйте! Можете спокойно изучать страницы слева — я останусь рядом. Подскажу, какое направление выбрать, покажу кейсы или открою ИИ-аудит сайта.
           <div class="chat-msg__links">
             <a class="chat-msg__link" href="../../site-audit/">ИИ-аудит сайта →</a>
             <a class="chat-msg__link" href="../../cases/">Кейсы</a>
@@ -296,19 +315,98 @@
       <form class="assistant__form" id="wc-assistant-form">
         <label class="skip-link" for="wc-assistant-input">Вопрос ассистенту</label>
         <input class="assistant__input" id="wc-assistant-input" type="text" placeholder="Напишите вопрос…" autocomplete="off">
-        <button class="assistant__send" type="submit">Отправить</button>
+        <button class="assistant__send" type="submit" aria-label="Отправить">→</button>
       </form>
     </aside>
   </div>
 
+  <!-- Bottom-Center Frosted Mirror-Glass Dock -->
+  <button class="ai-dock" id="wc-ai-dock" type="button" aria-expanded="false" aria-controls="wc-assistant">
+    <span class="ai-dock__left">
+      <span class="ai-dock__pulse" aria-hidden="true"></span>
+      <span class="ai-dock__text">Спросить ИИ-ассистента WebCat…</span>
+    </span>
+    <span class="ai-dock__action">Открыть ↗</span>
+  </button>
+
+  <!-- Slide-Over Right Lead Modal ("Обсудить проект") -->
+  <div class="lead-modal-backdrop" id="wc-lead-modal-backdrop" aria-hidden="true"></div>
+  <section class="lead-modal" id="wc-lead-modal" role="dialog" aria-modal="true" aria-labelledby="wc-lead-modal-title" aria-hidden="true">
+    <div class="lead-modal__head">
+      <h2 class="lead-modal__title" id="wc-lead-modal-title">Оставьте заявку<br>и с вами свяжется менеджер</h2>
+      <button class="lead-modal__close" id="wc-lead-modal-close" type="button" aria-label="Закрыть окно заявки">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="lead-modal__form" data-lead-modal-form novalidate>
+      <input type="hidden" name="direction" value="">
+      <input type="hidden" name="direction_label" value="">
+      <input type="hidden" name="source_page" value="">
+
+      <div class="modal-field">
+        <label class="modal-field__label" for="modal-name">ИМЯ</label>
+        <input class="modal-field__input" id="modal-name" name="name" type="text" autocomplete="name" placeholder="Иван" required>
+        <span class="modal-field__error" role="alert"></span>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-field__label" for="modal-phone">НОМЕР ТЕЛЕФОНА</label>
+        <input class="modal-field__input" id="modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 XXX XXX XX XX" required>
+        <span class="modal-field__error" role="alert"></span>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-field__label" for="modal-email">E-MAIL</label>
+        <input class="modal-field__input" id="modal-email" name="email" type="email" autocomplete="email" placeholder="ivanov@webcat.ru">
+        <span class="modal-field__error" role="alert"></span>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-field__label" for="modal-company">НАЗВАНИЕ КОМПАНИИ</label>
+        <input class="modal-field__input" id="modal-company" name="company" type="text" autocomplete="organization" placeholder="WebCat">
+        <span class="modal-field__error" role="alert"></span>
+      </div>
+
+      <div class="modal-field">
+        <span class="modal-field__label">ЗАГРУЗИТЬ ФАЙЛ</span>
+        <label class="modal-file-row" for="modal-attachment">
+          <span class="modal-file-row__name" data-file-name>Ваш файл для нас</span>
+          <svg class="modal-file-row__icon" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+            <path d="M12 2H5C3.89543 2 3 2.89543 3 4V18C3 19.1046 3.89543 20 5 20H15C16.1046 20 17 19.1046 17 18V7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 2V7H17" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 15V10M10 10L7.5 12.5M10 10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </label>
+        <input id="modal-attachment" name="attachment" type="file" hidden>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-field__label" for="modal-task">КОММЕНТАРИЙ</label>
+        <input class="modal-field__input" id="modal-task" name="task" type="text" placeholder="Если есть какие-то пожелания">
+        <span class="modal-field__error" role="alert"></span>
+      </div>
+
+      <div class="form-status" data-modal-status role="status" aria-live="polite" hidden></div>
+
+      <div class="lead-modal__footer">
+        <p class="lead-modal__consent">Нажимая кнопку, вы подтверждаете свое согласие <a href="../../privacy/">на обработку персональных данных</a></p>
+        <button class="lead-modal__submit" type="submit">Отправить</button>
+      </div>
+    </form>
+  </section>
+
   <div class="cookie-notice" id="wc-cookie-notice" hidden>
-    <span>Сайт использует cookie-файлы для стабильной работы и аналитики.</span>
+    <span>Сайт использует cookie</span>
     <button class="cookie-notice__btn" id="wc-cookie-accept" type="button">Понятно</button>
   </div>
 
-  <script defer src="../../assets/js/config.js"></script>
-  <script defer src="../../assets/js/main.js"></script>
-  <script defer src="../../assets/js/form.js"></script>
-  <script defer src="../../assets/js/ai-assistant.js"></script>
+  <script defer src="../../assets/js/config.js?v=6"></script>
+  <script defer src="../../assets/js/main.js?v=6"></script>
+  <script defer src="../../assets/js/form.js?v=6"></script>
+  <script defer src="../../assets/js/lead-modal.js?v=6"></script>
+  <script defer src="../../assets/js/ai-assistant.js?v=6"></script>
 </body>
 </html>

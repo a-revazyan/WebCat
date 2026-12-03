@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WebCat Base Styles, Typography, 12-Column Grid & Simple CSS Motion
+   WebCat Base Styles, Typography, 12-Col Grid, Kinetic Links (NO button fills)
    ========================================================================== */
 
 *,
@@ -49,13 +49,13 @@ select {
 
 button {
   cursor: pointer;
+  background: transparent;
 }
 
-/* Keyboard focus visibility */
 :focus-visible {
   outline: 2px solid var(--wc-blue);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .skip-link {
@@ -63,12 +63,13 @@ button {
   top: -120px;
   left: 16px;
   z-index: 500;
-  padding: 12px 20px;
-  background: var(--wc-blue);
-  color: #ffffff;
+  padding: 10px 18px;
+  background: var(--wc-surface);
+  border: 1.5px solid var(--wc-blue);
+  color: var(--wc-blue);
   font-weight: 600;
   font-size: var(--wc-text-sm);
-  border-radius: var(--wc-radius-sm);
+  border-radius: 12px;
   transition: top var(--wc-dur-fast) var(--wc-ease);
 }
 
@@ -85,18 +86,23 @@ h4 {
   font-family: var(--wc-font);
   font-weight: 700;
   color: var(--wc-ink);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   overflow-wrap: break-word;
 }
 
 h1 {
   font-size: var(--wc-h1);
+  line-height: 1.02;
+}
+
+.h1-sub {
+  font-size: var(--wc-h1-sub);
   line-height: 1.08;
 }
 
 h2 {
   font-size: var(--wc-h2);
-  line-height: 1.15;
+  line-height: 1.14;
 }
 
 h3 {
@@ -116,26 +122,19 @@ ol {
   list-style: none;
 }
 
-.lead {
-  font-size: var(--wc-text-lg);
+.section-lead {
+  margin-top: 10px;
+  font-size: var(--wc-text-base);
   line-height: 1.5;
   color: var(--wc-gray);
-  max-width: 62ch;
-}
-
-.section-lead {
-  margin-top: 12px;
-  font-size: var(--wc-text-base);
-  line-height: 1.55;
-  color: var(--wc-gray);
-  max-width: 60ch;
+  max-width: 56ch;
 }
 
 .text-muted {
   color: var(--wc-gray);
 }
 
-/* Container & 12-Column Grid (redkon.ru principles, container-query driven) */
+/* Container & 12-Column Container-Query Grid */
 .container {
   width: 100%;
   max-width: var(--wc-container-max);
@@ -157,8 +156,8 @@ ol {
 .col-4  { grid-column: span 4; }
 .col-3  { grid-column: span 3; }
 
-@container main (max-width: 960px) {
-  .col-4 { grid-column: span 6; }
+@container main (max-width: 980px) {
+  .col-4,
   .col-3 { grid-column: span 6; }
   .col-8,
   .col-7,
@@ -171,9 +170,9 @@ ol {
   .col-3 { grid-column: span 12; }
 }
 
-/* Fallback for browsers without container query support */
 @media (max-width: 1023px) {
-  .col-4 { grid-column: span 6; }
+  .col-4,
+  .col-3 { grid-column: span 6; }
   .col-8,
   .col-7,
   .col-5 { grid-column: span 12; }
@@ -185,18 +184,14 @@ ol {
   .col-3 { grid-column: span 12; }
 }
 
-/* Section rhythm */
+/* Section Rhythm */
 .section {
   padding-block: var(--wc-space-7);
   scroll-margin-top: calc(var(--wc-header-h) + 16px);
 }
 
-.section--bordered {
-  border-top: 1px solid var(--wc-line);
-}
-
-.section--soft {
-  background: var(--wc-surface-soft);
+.section--compact {
+  padding-block: clamp(18px, 2.2cqi, 28px) var(--wc-space-7);
 }
 
 .section-head {
@@ -205,97 +200,118 @@ ol {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px 24px;
-  margin-bottom: clamp(24px, 3cqi, 40px);
+  margin-bottom: clamp(22px, 2.6cqi, 34px);
 }
 
 .section-head__copy {
-  max-width: 680px;
+  max-width: 660px;
 }
 
-/* Buttons */
-.btn {
+/* ==========================================================================
+   Kinetic Typographic Actions — ZERO background fills on any button/CTA!
+   ========================================================================== */
+.kinetic-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--wc-text-sm);
+  font-weight: 600;
+  color: var(--wc-ink);
+  white-space: nowrap;
+  transition: color var(--wc-dur-fast) var(--wc-ease);
+}
+
+.kinetic-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--wc-spring);
+}
+
+.kinetic-link:hover,
+.kinetic-link:focus-visible {
+  color: var(--wc-blue);
+}
+
+.kinetic-link:hover::after,
+.kinetic-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.kinetic-link__arrow {
+  display: inline-block;
+  transition: transform 260ms var(--wc-spring);
+}
+
+.kinetic-link:hover .kinetic-link__arrow,
+.kinetic-link:focus-visible .kinetic-link__arrow {
+  transform: translateX(4px);
+}
+
+.kinetic-link--diag:hover .kinetic-link__arrow,
+.kinetic-link--diag:focus-visible .kinetic-link__arrow {
+  transform: translate(3px, -3px);
+}
+
+.kinetic-link--blue { color: var(--wc-blue); }
+.kinetic-link--blue:hover { color: var(--wc-blue-hover); }
+.kinetic-link--white { color: #ffffff; }
+.kinetic-link--white:hover,
+.kinetic-link--white:focus-visible { color: rgba(255, 255, 255, 0.88); }
+.kinetic-link--lg { font-size: var(--wc-text-base); }
+
+/* Transparent Outlined Submit Action (NO background fill on buttons!) */
+.submit-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: var(--wc-radius-sm);
-  border: 1px solid transparent;
-  font-weight: 500;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--wc-blue);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--wc-blue);
   font-size: var(--wc-text-sm);
-  line-height: 1.2;
+  font-weight: 600;
   white-space: nowrap;
   transition:
-    background-color var(--wc-dur-fast) var(--wc-ease),
-    border-color var(--wc-dur-fast) var(--wc-ease),
     color var(--wc-dur-fast) var(--wc-ease),
+    border-color var(--wc-dur-fast) var(--wc-ease),
     transform var(--wc-dur-fast) var(--wc-ease);
 }
 
-.btn:active {
-  transform: translateY(1px);
-}
-
-.btn--primary {
-  background: var(--wc-blue);
-  color: #ffffff;
-}
-
-.btn--primary:hover {
-  background: var(--wc-blue-hover);
-}
-
-.btn--dark {
-  background: var(--wc-black);
-  color: #ffffff;
-}
-
-.btn--dark:hover {
-  background: var(--wc-blue);
-}
-
-.btn--ghost {
-  background: transparent;
-  border-color: var(--wc-line-strong);
+.submit-btn:hover {
+  border-color: var(--wc-ink);
   color: var(--wc-ink);
 }
 
-.btn--ghost:hover {
-  border-color: var(--wc-blue);
-  color: var(--wc-blue);
-}
-
-.btn--sm {
-  min-height: 40px;
-  padding: 9px 16px;
-  font-size: var(--wc-text-xs);
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  font-size: var(--wc-text-base);
-  color: var(--wc-blue);
-  transition: color var(--wc-dur-fast) var(--wc-ease);
-}
-
-.text-link:hover {
-  color: var(--wc-blue-hover);
-}
-
-.text-link__arrow {
-  display: inline-block;
-  transition: transform var(--wc-dur-fast) var(--wc-ease);
-}
-
-.text-link:hover .text-link__arrow {
+.submit-btn:hover .kinetic-link__arrow {
   transform: translateX(4px);
 }
 
-/* Simple CSS entrance animation (content always visible if JS disabled or reduced-motion) */
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Entrance Animation */
 @keyframes wcFadeUp {
   from {
     opacity: 0;
@@ -311,18 +327,11 @@ ol {
   animation: wcFadeUp var(--wc-dur-slow) var(--wc-ease) both;
 }
 
-.anim-in--delay-1 {
-  animation-delay: 80ms;
-}
-
-.anim-in--delay-2 {
-  animation-delay: 150ms;
-}
+.anim-in--delay-1 { animation-delay: 80ms; }
+.anim-in--delay-2 { animation-delay: 160ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {

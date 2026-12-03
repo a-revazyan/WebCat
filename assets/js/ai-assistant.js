@@ -1,13 +1,14 @@
 /* ==========================================================================
-   WebCat AI Assistant (AGIMA-style right column on desktop, drawer on mobile)
-   - Works in interactive demo mode on GitHub Pages
-   - Connects to live backend automatically via window.WEBCAT_CONFIG.aiChatEndpoint
+   WebCat AI Assistant:
+   - Default (closed): bottom-center mirror-frosted glass dock
+   - Opened: expands as a parallel RIGHT SIDE PANEL so user can browse
+     the site and chat simultaneously (drawer on mobile < 1024px)
    ========================================================================== */
 (function () {
   "use strict";
 
-  var assistant = document.getElementById("wc-assistant");
-  var toggleBtns = document.querySelectorAll("[data-ai-toggle]");
+  var dock = document.getElementById("wc-ai-dock");
+  var panel = document.getElementById("wc-assistant");
   var closeBtn = document.getElementById("wc-assistant-close");
   var backdrop = document.getElementById("wc-assistant-backdrop");
   var messagesEl = document.getElementById("wc-assistant-messages");
@@ -15,64 +16,50 @@
   var input = document.getElementById("wc-assistant-input");
   var promptBtns = document.querySelectorAll("[data-ai-prompt]");
 
-  if (!assistant || !messagesEl) return;
+  if (!panel || !messagesEl) return;
 
   var base = document.documentElement.dataset.base || "./";
-  var STATE_KEY = "webcat:ai-open:v1";
   var history = [];
 
-  function setAssistantOpen(open, persist) {
+  function setAssistantOpen(open) {
     document.body.setAttribute("data-ai-open", open ? "true" : "false");
-    assistant.setAttribute("aria-hidden", open ? "false" : "true");
-    toggleBtns.forEach(function (btn) {
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    if (persist) {
-      try {
-        window.sessionStorage.setItem(STATE_KEY, open ? "1" : "0");
-      } catch (e) {}
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+    if (dock) {
+      dock.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (open && input) {
+      window.setTimeout(function () {
+        input.focus({ preventScroll: true });
+      }, 220);
+    } else if (!open && dock) {
+      dock.focus({ preventScroll: true });
     }
   }
 
-  // Initial state: AGIMA-like open right column on wide desktop (>= 1360px) unless user closed it
-  var savedState = null;
-  try {
-    savedState = window.sessionStorage.getItem(STATE_KEY);
-  } catch (e) {}
+  // Always start collapsed in the bottom-center frosted mirror dock
+  document.body.setAttribute("data-ai-open", "false");
 
-  if (savedState === "1") {
-    setAssistantOpen(true, false);
-  } else if (savedState === "0") {
-    setAssistantOpen(false, false);
-  } else {
-    setAssistantOpen(window.innerWidth >= 1360, false);
-  }
-
-  toggleBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var isOpen = document.body.getAttribute("data-ai-open") === "true";
-      setAssistantOpen(!isOpen, true);
-      if (!isOpen && input) {
-        window.setTimeout(function () { input.focus(); }, 120);
-      }
+  if (dock) {
+    dock.addEventListener("click", function () {
+      setAssistantOpen(true);
     });
-  });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener("click", function () {
-      setAssistantOpen(false, true);
+      setAssistantOpen(false);
     });
   }
 
   if (backdrop) {
     backdrop.addEventListener("click", function () {
-      setAssistantOpen(false, true);
+      setAssistantOpen(false);
     });
   }
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && window.innerWidth < 1024 && document.body.getAttribute("data-ai-open") === "true") {
-      setAssistantOpen(false, true);
+      setAssistantOpen(false);
     }
   });
 
@@ -89,15 +76,17 @@
         a.className = "chat-msg__link";
         a.href = item.href;
         a.textContent = item.label;
-        if (item.prefillTask) {
-          a.addEventListener("click", function () {
+        a.addEventListener("click", function () {
+          if (item.prefillTask) {
             var taskField = document.querySelector('#contact-form textarea[name="task"]');
             if (taskField && !taskField.value.trim()) {
               taskField.value = item.prefillTask;
             }
-            if (window.innerWidth < 1024) setAssistantOpen(false, true);
-          });
-        }
+          }
+          if (window.innerWidth < 1024 && item.href.charAt(0) === "#") {
+            setAssistantOpen(false);
+          }
+        });
         linksWrap.appendChild(a);
       });
       msg.appendChild(linksWrap);
@@ -112,9 +101,9 @@
 
     if (q.indexOf("аудит") !== -1 || q.indexOf("провер") !== -1) {
       return {
-        text: "Можем разобрать текущий сайт через инструмент «ИИ-аудит сайта»: посмотрим структуру, понятность предложения и точки потери заявок. А если нужен детальный разбор с командой — переходите к форме.",
+        text: "Можем разобрать текущий сайт через «ИИ-аудит сайта»: посмотрим структуру, понятность предложения и точки потери заявок.",
         links: [
-          { label: "Открыть ИИ-аудит сайта →", href: base + "site-audit/" },
+          { label: "Открыть ИИ-аудит →", href: base + "site-audit/" },
           { label: "Обсудить с командой", href: "#contact-form", prefillTask: "Нужен разбор текущего сайта и рекомендации по обновлению." }
         ]
       };
@@ -122,7 +111,7 @@
 
     if (q.indexOf("ии") !== -1 || q.indexOf("ai") !== -1 || q.indexOf("ассистент") !== -1 || q.indexOf("документ") !== -1 || q.indexOf("бот") !== -1) {
       return {
-        text: "В ИИ-направлении работаем в двух форматах: ускоряем разработку (прототипы, фрагменты кода и тесты под контролем разработчика) и внедряем ИИ в продукты и процессы — ассистенты по базе знаний, обработка документов и работа с обращениями.",
+        text: "В ИИ-направлении работаем в двух форматах: ускоряем разработку под контролем инженеров и внедряем ИИ в продукты и процессы — ассистенты по базе знаний, документы и обращения.",
         links: [
           { label: "ИИ-направление →", href: base + "ai/" },
           { label: "Кейс Alina’s Group", href: base + "cases/alinas-group/" },
@@ -133,7 +122,7 @@
 
     if (q.indexOf("сайт") !== -1 || q.indexOf("crm") !== -1 || q.indexOf("erp") !== -1 || q.indexOf("битрикс") !== -1 || q.indexOf("магазин") !== -1 || q.indexOf("крафт") !== -1 || q.indexOf("разработ") !== -1) {
       return {
-        text: "Крафтовая разработка — когда команда сама проектирует архитектуру, интерфейсы, пишет код, тестирует и запускает продукт: корпоративные сайты, веб-сервисы, интернет-магазины, CRM/ERP и интеграции.",
+        text: "Крафтовая разработка — когда команда сама проектирует архитектуру, интерфейсы, пишет код, тестирует и запускает продукт: сайты, веб-сервисы, магазины, CRM/ERP и интеграции.",
         links: [
           { label: "Крафтовая разработка →", href: base + "development/" },
           { label: "Кейс «Управление маршрутами»", href: base + "cases/route-control/" },
@@ -144,27 +133,26 @@
 
     if (q.indexOf("кейс") !== -1 || q.indexOf("проект") !== -1 || q.indexOf("пример") !== -1) {
       return {
-        text: "В обновлённом каталоге собраны проекты с разбором задачи, вклада WebCat и результата — например, логистическая система «Управление маршрутами», AI-ассистент для Alina’s Group, сервисные сценарии для Beeline и Finntrail.",
+        text: "В каталоге собраны проекты с разбором задачи, вклада WebCat и результата — например, «Управление маршрутами», AI-ассистент Alina’s Group, Beeline и Finntrail.",
         links: [
-          { label: "Открыть все кейсы →", href: base + "cases/" },
-          { label: "Управление маршрутами", href: base + "cases/route-control/" },
-          { label: "Alina’s Group (ИИ)", href: base + "cases/alinas-group/" }
+          { label: "Все кейсы →", href: base + "cases/" },
+          { label: "Управление маршрутами", href: base + "cases/route-control/" }
         ]
       };
     }
 
     if (q.indexOf("цен") !== -1 || q.indexOf("стоим") !== -1 || q.indexOf("срок") !== -1 || q.indexOf("заявк") !== -1 || q.indexOf("контакт") !== -1) {
       return {
-        text: "Сроки и бюджет считаем после короткого разбора задачи, чтобы не называть цифры «с потолка». Оставьте имя, удобный способ связи и пару строк о проекте — вернёмся с предварительной оценкой.",
+        text: "Сроки и бюджет считаем после короткого разбора задачи. Оставьте имя, контакт и пару строк о проекте — вернёмся с предварительной оценкой.",
         links: [
-          { label: "Перейти к форме заявки ↓", href: "#contact-form", prefillTask: rawText },
-          { label: "Контакты WebCat", href: base + "contacts/" }
+          { label: "К форме заявки ↓", href: "#contact-form", prefillTask: rawText },
+          { label: "Контакты", href: base + "contacts/" }
         ]
       };
     }
 
     return {
-      text: "Помогу сориентироваться по сайту WebCat: могу подсказать, какое направление подойдёт под вашу задачу (крафтовая разработка или ИИ), показать релевантные кейсы, открыть ИИ-аудит сайта или передать запрос команде.",
+      text: "Можете листать сайт параллельно, пока мы общаемся: подскажу, какое направление подойдёт под задачу, покажу кейсы или открою ИИ-аудит.",
       links: [
         { label: "Крафтовая разработка", href: base + "development/" },
         { label: "ИИ-направление", href: base + "ai/" },
@@ -212,7 +200,7 @@
       var reply = getLocalReply(clean);
       appendMessage("bot", reply.text, reply.links);
       history.push({ role: "assistant", text: reply.text });
-    }, 260);
+    }, 220);
   }
 
   if (form && input) {
